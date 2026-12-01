@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- HTML5: indica el tipo de documento que interpretará el navegador. -->
+<html lang="es">
+<head>
+    <!-- Permite escribir acentos y la letra ñ. -->
+    <meta charset="UTF-8">
+    <!-- Adapta la página al ancho del dispositivo. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Texto de la pestaña del navegador. -->
+    <title>Consulta de carros</title>
+    <!-- La carpeta css guarda el diseño de la página. -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- defer espera a que termine de leerse el HTML antes de ejecutar el JS. -->
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+    <!-- Encabezado azul como en el ejemplo de la maestra. -->
+    <header>
+        <h1>¡API de carros!</h1>
+    </header>
+
+    <main>
+        <!-- El formulario permite consultar pulsando el botón o la tecla Enter. -->
+        <form id="formularioCarro">
+            <section class="seccion">
+                <h2>Datos del vehículo</h2>
+                <p>Escribe una marca para consultar sus modelos.</p>
+                <div class="campos">
+                    <!-- for y id relacionan la etiqueta con su campo. -->
+                    <div>
+                        <label for="marca">Marca del carro</label>
+                        <!-- required obliga a capturar el nombre de la marca. -->
+                        <input id="marca" type="text" placeholder="Ejemplo: Honda"
+                               list="marcas" maxlength="80" required>
+                        <!-- datalist sugiere marcas sin impedir escribir otras. -->
+                        <datalist id="marcas">
+                            <option value="Honda"></option>
+                            <option value="Toyota"></option>
+                            <option value="Nissan"></option>
+                            <option value="Ford"></option>
+                            <option value="Chevrolet"></option>
+                            <option value="Mazda"></option>
+                            <option value="Volkswagen"></option>
+                            <option value="BMW"></option>
+                        </datalist>
+                    </div>
+                    <div>
+                        <label for="fuente">Fuente de información</label>
+                        <!-- readonly muestra información que no se puede editar. -->
+                        <input id="fuente" type="text" value="NHTSA - vPIC" readonly>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conservamos la clase consulta y el selector del ejemplo. -->
+            <section class="consulta">
+                <div class="selector">
+                    <label for="opciones">¿Qué deseas saber?</label>
+                    <select id="opciones" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="modelos">Modelos de la marca</option>
+                        <option value="cantidad">Cantidad de modelos</option>
+                        <option value="ficha">Ficha completa de la consulta</option>
+                    </select>
+                </div>
+                <!-- type=submit dispara el evento submit del formulario. -->
+                <button id="calcular" type="submit">Mostrar</button>
+            </section>
+        </form>
+
+        <!-- JavaScript escribe aquí el resultado, el estado de carga o un error. -->
+        <!-- aria-live anuncia los cambios mediante lectores de pantalla. -->
+        <p id="resultado" role="status" aria-live="polite">Captura una marca y selecciona una opción.</p>
+
+        <!-- hidden oculta esta sección hasta que haya modelos para mostrar. -->
+        <section id="seccionModelos" class="seccion" hidden>
+            <h2>Modelos encontrados</h2>
+            <div class="filtro">
+                <label for="filtro">Filtrar modelos por nombre</label>
+                <input id="filtro" type="search" placeholder="Ejemplo: Civic">
+            </div>
+            <!-- En celular este contenedor permite desplazar la tabla. -->
+            <div class="tabla-contenedor">
+                <table>
+                    <caption>Información recibida de la API</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Número</th>
+                            <th scope="col">Marca</th>
+                            <th scope="col">Modelo</th>
+                            <th scope="col">ID del modelo</th>
+                        </tr>
+                    </thead>
+                    <!-- JavaScript construye aquí las filas con los datos recibidos. -->
+                    <tbody id="tablaModelos"></tbody>
+                </table>
+            </div>
+            <p id="mensajeFiltro" aria-live="polite"></p>
+        </section>
+
+        <section class="seccion informacion">
+            <h2>Acerca de la API</h2>
+            <p>Consulta modelos de vehículos reportados a NHTSA en Estados Unidos.
+               No incluye precios ni fotografías y no representa necesariamente
+               el catálogo actual de México.</p>
+            <a href="https://vpic.nhtsa.dot.gov/api/" target="_blank"
+               rel="noopener noreferrer">Documentación de la API</a>
+        </section>
+    </main>
+
+    <footer>2026</footer>
+</body>
+</html>
